@@ -351,3 +351,61 @@ function getMonthlySummary(month = getCurrentMonth()) {
 }
 
 console.log("PerFinance financial calculations loaded successfully!");
+
+
+/* =========================
+   Budget Calculations
+========================= */
+
+function getMonthlyBudget(month = getCurrentMonth()) {
+
+    const budgets = getBudgets();
+
+    const amount = budgets[month];
+
+    return Number.isFinite(amount) && amount > 0
+        ? amount
+        : 0;
+}
+
+function getRemainingBudget(month = getCurrentMonth()) {
+
+    const budget = getMonthlyBudget(month);
+
+    const expenses = getTotalExpenses(month);
+
+    if (budget === 0) {
+        return null;
+    }
+
+    return (
+        Math.round(budget * 100) -
+        Math.round(expenses * 100)
+    ) / 100;
+}
+
+function getBudgetUsage(month = getCurrentMonth()) {
+
+    const budget = getMonthlyBudget(month);
+
+    const expenses = getTotalExpenses(month);
+
+    if (budget === 0) {
+        return null;
+    }
+
+    return (expenses / budget) * 100;
+}
+
+function getBudgetSummary(month = getCurrentMonth()) {
+
+    return {
+        month: month,
+        budget: getMonthlyBudget(month),
+        spent: getTotalExpenses(month),
+        remaining: getRemainingBudget(month),
+        percentage: getBudgetUsage(month)
+    };
+}
+
+console.log("Budget calculations loaded successfully!");

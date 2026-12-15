@@ -22,55 +22,47 @@ function formatDashboardCurrency(amount) {
    Update Summary Cards
 ========================= */
 
+
 function updateSummaryCards() {
 
     const month = getCurrentMonth();
 
     const summary = getMonthlySummary(month);
 
-    const budgets = getBudgets();
+    const budget = getMonthlyBudget(month);
 
-    const budget = budgets[month] || 0;
-
-    document.getElementById("total-income")
-        .textContent =
+    document.getElementById("total-income").textContent =
         formatDashboardCurrency(summary.income);
 
-    document.getElementById("total-expenses")
-        .textContent =
+    document.getElementById("total-expenses").textContent =
         formatDashboardCurrency(summary.expenses);
 
-    document.getElementById("total-balance")
-        .textContent =
+    document.getElementById("total-balance").textContent =
         formatDashboardCurrency(summary.balance);
 
-    document.getElementById("monthly-budget")
-        .textContent = budget > 0
+    document.getElementById("monthly-budget").textContent =
+        budget > 0
             ? formatDashboardCurrency(budget)
             : "Not set";
 
-    // Change balance colour when negative
-    document.getElementById("total-balance")
-        .style.color = summary.balance < 0
+    document.getElementById("total-balance").style.color =
+        summary.balance < 0
             ? "#dc2626"
             : "#2563eb";
 
     console.log("Dashboard Summary:", summary);
 }
 
+
 /* =========================
-   Update Budget Overview
+   Dashboard Budget Overview
 ========================= */
 
 function updateBudgetOverview() {
 
     const month = getCurrentMonth();
 
-    const expenses = getTotalExpenses(month);
-
-    const budgets = getBudgets();
-
-    const budget = budgets[month] || 0;
+    const summary = getBudgetSummary(month);
 
     const spentLabel =
         document.getElementById("dashboard-spent");
@@ -85,10 +77,10 @@ function updateBudgetOverview() {
         document.getElementById("dashboard-budget-message");
 
     spentLabel.textContent =
-        formatDashboardCurrency(expenses) + " spent";
+        formatDashboardCurrency(summary.spent) + " spent";
 
-    // Handle missing budget
-    if (budget <= 0) {
+    // No budget set
+    if (summary.budget === 0) {
 
         budgetLabel.textContent = "No budget set";
 
@@ -97,46 +89,68 @@ function updateBudgetOverview() {
         message.textContent =
             "Set a monthly budget to track your spending.";
 
+        message.style.color = "#64748b";
+
         return;
     }
 
     budgetLabel.textContent =
-        formatDashboardCurrency(budget) + " budget";
+        formatDashboardCurrency(summary.budget) + " budget";
 
-    const percentage = (expenses / budget) * 100;
+    const percentage = summary.percentage;
 
     progressBar.style.width =
         Math.min(percentage, 100) + "%";
 
-    // Budget status colours
-    if (percentage >= 100) {
+    // Budget exceeded
+    if (summary.remaining < 0) {
 
         progressBar.style.backgroundColor = "#dc2626";
 
+        message.style.color = "#dc2626";
+
+        message.textContent =
+            "Budget exceeded by " +
+            formatDashboardCurrency(
+                Math.abs(summary.remaining)
+            ) + ".";
+
+    // Budget reached
+    } else if (summary.remaining === 0) {
+
+        progressBar.style.backgroundColor = "#dc2626";
+
+        message.style.color = "#dc2626";
+
+        message.textContent =
+            "Monthly budget limit reached.";
+
+    // Approaching budget limit
     } else if (percentage >= 80) {
 
         progressBar.style.backgroundColor = "#f59e0b";
 
+        message.style.color = "#92400e";
+
+        message.textContent =
+            "Warning! " +
+            percentage.toFixed(1) +
+            "% of your monthly budget used.";
+
+    // Within budget
     } else {
 
         progressBar.style.backgroundColor = "#059669";
-    }
 
-    message.textContent =
-        percentage.toFixed(1) +
-        "% of your monthly budget used.";
+        message.style.color = "#059669";
 
-    if (expenses > budget) {
-
-        message.textContent +=
-            " Monthly budget exceeded.";
-
-    } else if (expenses === budget) {
-
-        message.textContent +=
-            " Monthly budget reached.";
+        message.textContent =
+            percentage.toFixed(1) +
+            "% of your monthly budget used. Remaining: " +
+            formatDashboardCurrency(summary.remaining);
     }
 }
+
 
 /* =========================
    Recent Transactions
