@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PerFinance | Budgets</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>PerFinance</h2>
+            <p>Finance Management</p>
+        </div>
+
+        <nav class="navigation">
+            <a href="index.html">Dashboard</a>
+            <a href="transactions.html">Transactions</a>
+            <a href="budget.html" class="active">Budgets</a>
+            <a href="reports.html">Reports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Personal Finance System</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="header">
+            <div>
+                <h1>Budgets</h1>
+                <p>Plan your spending and track your limits.</p>
+            </div>
+        </header>
+
+        <p class="demo-notice">
+            Budget preview — synthetic sample data.
+        </p>
+
+        <!-- Budget Summary -->
+        <section class="summary-cards budget-summary">
+
+            <div class="card budget-card">
+                <h3>Monthly Budget</h3>
+                <h2 id="budget-total">₹10,000</h2>
+                <p>Monthly spending limit</p>
+            </div>
+
+            <div class="card expense-card">
+                <h3>Total Spent</h3>
+                <h2 id="budget-spent">₹9,000</h2>
+                <p>Recorded monthly expenses</p>
+            </div>
+
+            <div class="card income-card">
+                <h3>Remaining Budget</h3>
+                <h2 id="budget-remaining">₹1,000</h2>
+                <p>Available spending amount</p>
+            </div>
+
+        </section>
+
+        <!-- Set Monthly Budget -->
+        <section class="form-card">
+
+            <h3>Set Monthly Budget</h3>
+
+            <form id="budget-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="budget-month">
+                            Select Month
+                        </label>
+
+                        <input
+                            type="month"
+                            id="budget-month"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget-amount">
+                            Budget Amount (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="budget-amount"
+                            placeholder="Enter monthly budget"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                    id="save-budget-btn"
+                    disabled
+                >
+                    Save Budget
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Budget Usage -->
+        <section class="budget-overview">
+
+            <h3>Monthly Budget Usage</h3>
+
+            <div class="budget-details">
+                <span id="spent-label">₹9,000 spent</span>
+                <span id="limit-label">₹10,000 budget</span>
+            </div>
+
+            <div class="progress-bar">
+                <div
+                    class="progress-fill"
+                    id="budget-progress"
+                ></div>
+            </div>
+
+            <p id="budget-percentage">
+                90% of your monthly budget used.
+            </p>
+
+            <div class="budget-alert" id="budget-alert">
+                Warning: You are approaching your monthly
+                budget limit.
+            </div>
+
+        </section>
+
+        <!-- Category Spending -->
+        <section class="category-spending">
+
+            <h3>Category Spending</h3>
+
+            <p class="demo-notice">
+                Share of total monthly expenses.
+            </p>
+
+            <div id="category-budget-list">
+
+                <!-- Food -->
+                <div class="category-item">
+
+                    <div class="category-details">
+                        <span>Food</span>
+                        <strong>₹3,000</strong>
+                    </div>
+
+                    <div class="category-progress">
+                        <div class="category-fill food-fill"></div>
+                    </div>
+
+                </div>
+
+                <!-- Travel -->
+                <div class="category-item">
+
+                    <div class="category-details">
+                        <span>Travel</span>
+                        <strong>₹2,000</strong>
+                    </div>
+
+                    <div class="category-progress">
+                        <div class="category-fill travel-fill"></div>
+                    </div>
+
+                </div>
+
+                <!-- Shopping -->
+                <div class="category-item">
+
+                    <div class="category-details">
+                        <span>Shopping</span>
+                        <strong>₹1,800</strong>
+                    </div>
+
+                    <div class="category-progress">
+                        <div class="category-fill shopping-fill"></div>
+                    </div>
+
+                </div>
+
+                <!-- Other -->
+                <div class="category-item">
+
+                    <div class="category-details">
+                        <span>Other</span>
+                        <strong>₹2,200</strong>
+                    </div>
+
+                    <div class="category-progress">
+                        <div class="category-fill other-fill"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Spending Insight -->
+        <section class="insight-card">
+
+            <h3>Spending Insight</h3>
+
+            <p id="budget-insight">
+                Food is your highest-spending category,
+                accounting for 33.3% of your monthly expenses.
+            </p>
+
+        </section>
+
+        <footer class="footer">
+            <p>PerFinance | Personal Finance Management System</p>
+        </footer>
+
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script src="js/budget.js"></script>
+
+</body>
+</html>
