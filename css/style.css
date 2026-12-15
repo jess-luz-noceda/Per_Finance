@@ -813,3 +813,28 @@ tfoot td {
         font-size: 20px;
     }
 }
+
+
+/* =========================
+   Cancel Edit Button
+========================= */
+
+.cancel-btn {
+    background-color: #64748b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+.cancel-btn:hover {
+    background-color: #475569;
+}
+
+.cancel-btn[hidden] {
+    display: none;
+}
+
