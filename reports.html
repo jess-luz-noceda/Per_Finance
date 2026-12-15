@@ -49,14 +49,13 @@
                 <input
                     type="month"
                     id="report-month"
-                    value="2026-12"
                 >
             </div>
 
         </header>
 
         <p class="demo-notice">
-            Reports preview — synthetic sample data.
+            Reports based on saved synthetic sample data.
             Recorded and estimated transactions are separate.
         </p>
 
@@ -176,7 +175,9 @@
                         <td id="category-report-total">
                             <strong>₹9,000</strong>
                         </td>
-                        <td><strong>100%</strong></td>
+                        <td id="category-report-percentage">
+    <strong>0%</strong>
+</td>
                     </tr>
                 </tfoot>
 
@@ -229,8 +230,13 @@
 
     </main>
 
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
     <script src="js/storage.js"></script>
+
     <script src="js/reports.js"></script>
+
 
 </body>
 </html>
