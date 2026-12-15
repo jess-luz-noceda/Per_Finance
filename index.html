@@ -48,8 +48,8 @@
             </a>
         </header>
 
-        <p class="demo-notice">
-            Dashboard preview — synthetic sample data.
+        <p class="demo-notice" id="dashboard-notice">
+            Financial overview based on saved sample transactions.
         </p>
 
         <!-- Summary Cards -->
@@ -97,20 +97,35 @@
         </section>
 
         <!-- Budget Overview -->
+        
         <section class="budget-overview">
 
             <h3>Budget Overview</h3>
 
             <div class="budget-details">
-                <span>₹9,000 spent</span>
-                <span>₹10,000 budget</span>
+
+                <span id="dashboard-spent">
+                    ₹0 spent
+                </span>
+
+                <span id="dashboard-budget-limit">
+                    No budget set
+                </span>
+
             </div>
 
             <div class="progress-bar">
-                <div class="progress-fill"></div>
+
+                <div class="progress-fill"
+                    id="dashboard-budget-progress"
+                    style="width: 0%;">
+                </div>
+
             </div>
 
-            <p>90% of your monthly budget used.</p>
+            <p id="dashboard-budget-message">
+                Set a monthly budget to track spending.
+            </p>
 
         </section>
 

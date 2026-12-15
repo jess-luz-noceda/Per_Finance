@@ -7,7 +7,8 @@
 "use strict";
 
 // Temporary transaction storage
-let transactions = [];
+// Retrieve saved transactions from LocalStorage
+let transactions = getTransactions();
 
 // Track the transaction being edited
 let editingId = null;
@@ -95,13 +96,8 @@ function initializePage() {
     submitButton.disabled = false;
 
     // Remove static sample transactions
-    transactionList.innerHTML = `
-        <tr>
-            <td colspan="7" style="text-align: center;">
-                No transactions added yet.
-            </td>
-        </tr>
-    `;
+    // Display previously saved transactions
+    displayTransactions();
 
     // Update the preview notice
     const notice = document.querySelector(
@@ -110,7 +106,7 @@ function initializePage() {
 
     if (notice) {
         notice.textContent =
-            "Transactions are temporary until storage is implemented.";
+        "Sample transactions are stored locally in this browser.";
     }
 
     // Confirm JavaScript is connected
@@ -231,17 +227,34 @@ function addTransaction(event) {
         }
 
         // Update existing transaction
-        transactions[index] = {
-            id: editingId,
-            description: description,
-            amount: amount,
-            type: type,
-            category: category,
-            date: date,
-            status: status
-        };
+        
+        // Keep original transaction as backup
+        const originalTransaction = transactions[index];
 
-        alert("Transaction updated successfully!");
+        // Update existing transaction
+        transactions[index] = {
+        id: editingId,
+        description: description,
+        amount: amount,
+        type: type,
+        category: category,
+        date: date,
+        status: status
+    };
+
+    // Save updated transactions
+    if (!saveTransactions(transactions)) {
+
+        // Restore original transaction if saving fails
+        transactions[index] = originalTransaction;
+
+        alert("Unable to save changes. Please try again.");
+
+        return;
+    }
+
+
+    alert("Transaction updated successfully!");
 
     } else {
 
@@ -257,6 +270,13 @@ function addTransaction(event) {
         };
 
         transactions.push(transaction);
+
+        // Save transactions to LocalStorage
+        if (!saveTransactions(transactions)) {
+            transactions.pop();
+            alert("Unable to save transaction. Please try again.");
+            return;
+        }
 
         alert("Transaction added successfully!");
     }
@@ -406,16 +426,18 @@ function displayTransactions(filteredTransactions = getFilteredTransactions()) {
    Delete Transaction
 ========================= */
 
+
+/* =========================
+   Delete Transaction
+========================= */
+
 function deleteTransaction(id) {
 
-    // Find the selected transaction
+    // Find selected transaction
     const transaction = transactions.find(
-        function(item) {
-            return item.id === id;
-        }
+        item => item.id === id
     );
 
-    // Check if transaction exists
     if (!transaction) {
         alert("Transaction not found.");
         return;
@@ -426,25 +448,34 @@ function deleteTransaction(id) {
         `Are you sure you want to delete "${transaction.description}"?`
     );
 
-    // Stop if user cancels
     if (!confirmed) {
         return;
     }
 
-    // Remove the selected transaction
-    transactions = transactions.filter(
-        function(item) {
-            return item.id !== id;
-        }
+    // Prepare updated transaction array
+    const updatedTransactions = transactions.filter(
+        item => item.id !== id
     );
+
+    // Save updated array to LocalStorage
+    if (!saveTransactions(updatedTransactions)) {
+
+        alert("Unable to delete transaction. Please try again.");
+
+        return;
+    }
+
+    // Update current transaction array
+    transactions = updatedTransactions;
+
+    // Reset editing mode if necessary
     if (editingId === id) {
-    resetEditingMode();
-}
+        resetEditingMode();
+    }
 
     // Refresh transaction history
     displayTransactions();
 
-    // Display updated transactions in console
     console.log("Transaction deleted successfully!");
 
     console.table(transactions);
